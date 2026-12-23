@@ -1,0 +1,7 @@
+location,name,category,value,rating,quantity,notes
+DEMO-01,電阻,電阻,4.7kΩ,1/4W,25,合成示範資料
+DEMO-02,電阻,電阻,220Ω,1/2W,12,合成示範資料
+DEMO-03,陶瓷電容,電容,100nF,50V,16,合成示範資料
+DEMO-04,發光二極體 LED,二極體,紅色 5mm,,13,合成示範資料
+DEMO-05,電感,電感,15mH,,8,合成示範資料
+DEMO-06,NPN 電晶體,半導體,2N3904,,7,合成示範資料

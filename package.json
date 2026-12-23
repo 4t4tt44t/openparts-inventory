@@ -1,0 +1,1 @@
+{"name":"open-parts-inventory","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","start":"python -m http.server 8000 --bind 127.0.0.1"},"engines":{"node":">=20"},"license":"MIT"}

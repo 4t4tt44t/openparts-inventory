@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {demo,columns,normalize,resistance,searchRows,decodeBands,formatOhms,parseCSV,importCSV,exportCSV} from '../src/core.mjs';
+test('中文與英文阻值、單位換算',()=>{assert.equal(resistance('4.7千歐姆'),4700);assert.equal(resistance('4.7 k ohms'),4700);assert.equal(resistance('1MΩ'),1e6);assert.equal(resistance('1mΩ'),.001);assert.equal(resistance('11uF'),null);assert.equal(normalize('1/4瓦'),'1/4w');});
+test('查詢等價阻值、分類、名稱、位置',()=>{assert.equal(searchRows(demo,'4700歐姆').length,1);assert.equal(searchRows(demo,'4.7千歐姆')[0].location,'DEMO-01');assert.equal(searchRows(demo,'電阻 1/4瓦').length,1);assert.equal(searchRows(demo,'','電容').length,1);assert.equal(searchRows(demo,'DEMO-06').length,1);assert.equal(searchRows(demo,'不存在').length,0);});
+test('區分 MΩ 與 mΩ 並拒絕單位錯配',()=>{const rows=[{...demo[0],value:'1MΩ'},{...demo[0],value:'1mΩ'}];assert.equal(searchRows(rows,'1MΩ')[0].value,'1MΩ');assert.equal(searchRows(rows,'1mΩ')[0].value,'1mΩ');assert.equal(searchRows(rows,'22Ω').length,0);});
+test('四色與五色電阻、誤差',()=>{assert.deepEqual(decodeBands(['黃','紫','紅','金']),{ohms:4700,tolerance:5});assert.deepEqual(decodeBands(['棕','黑','黑','棕','棕']),{ohms:1000,tolerance:1});assert.equal(formatOhms(4700),'4.7kΩ');assert.throws(()=>decodeBands(['黑','紫','紅','金']));});
+test('CSV 支援 BOM、CRLF、引號、逗號及換行',()=>{assert.deepEqual(parseCSV('\ufeffa,b\r\n"one, two","quoted ""word""\nextra"'),[['a','b'],['one, two','quoted "word"\nextra']]);assert.throws(()=>parseCSV('a,"broken'));assert.throws(()=>parseCSV('"a"b,c'));});
+test('CSV 匯入匯出及空白庫存值',()=>{assert.deepEqual(importCSV(exportCSV(demo)),demo);const csv=columns.join(',')+'\nDEMO-Z,電阻,電阻,10Ω,1W,,備註';assert.equal(importCSV(csv)[0].quantity,'');});
+test('防止無效欄位、數量及超限資料',()=>{assert.throws(()=>importCSV('x,y\na,b'));assert.throws(()=>importCSV(columns.join(',')+'\nDEMO-Z,電阻,電阻,1Ω,1W,-1,備註'));assert.throws(()=>importCSV(columns.join(',')+'\n,電阻,電阻,1Ω,1W,1,備註'));assert.throws(()=>parseCSV('x'.repeat(2_000_001)));});
+test('匯出防止常見試算表公式注入',()=>{const row={...demo[0],notes:'=1+2'};assert.match(exportCSV([row]),/"'=1\+2"/);});
