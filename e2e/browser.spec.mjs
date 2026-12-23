@@ -47,14 +47,17 @@ test('CSV: local import, inert untrusted text, failure rollback, download and re
   await expect(page.locator('#results')).not.toContainText('DEMO-TEST');
 });
 
-test('mobile: responsive layout and interactable search at 390px', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await expect(page.locator('#count')).toHaveText('6');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.locator('#query').fill('電感');
-  await expect(page.locator('#count')).toHaveText('1');
-  await expect(page.locator('#results')).toContainText('DEMO-05');
-  await page.locator('#clear').click();
-  await expect(page.locator('#count')).toHaveText('6');
+test('mobile: responsive layout and interactable search at 320px and 390px', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('#count')).toHaveText('6');
+    const dimensions = await page.evaluate(() => ({ pageWidth: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+    expect(dimensions.pageWidth, `page must fit ${width}px viewport`).toBeLessThanOrEqual(dimensions.viewport);
+    await page.locator('#query').fill('電感');
+    await expect(page.locator('#count')).toHaveText('1');
+    await expect(page.locator('#results')).toContainText('DEMO-05');
+    await page.locator('#clear').click();
+    await expect(page.locator('#count')).toHaveText('6');
+  }
 });

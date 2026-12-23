@@ -23,6 +23,6 @@ jobs:
       - name: Install test-only browser tooling
         run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Run browser tests on loopback only
         run: npx playwright test
