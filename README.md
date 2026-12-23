@@ -46,4 +46,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [ROADMAP
 
 ## License
 
-MIT (see [LICENSE](LICENSE)). The maintainer has selected the MIT license for this independent implementation. This is an unreleased preview; publication follows the final review.
+MIT (see [LICENSE](LICENSE)). The maintainer has selected the MIT license for this independent implementation. Version 0.1.0 is the first public preview; it is not a production inventory service.
