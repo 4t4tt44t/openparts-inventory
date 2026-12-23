@@ -30,6 +30,16 @@ Node.js 20+ is required. No npm install is needed.
 npm test
 ```
 
+The GitHub Actions workflow also runs an optional, test-only Chromium browser suite using Playwright. It starts a loopback-only Python static server in the runner and checks desktop, mobile, CSV import/export, and the handling of untrusted text. No runtime package or external API is required. To reproduce it on a system with Python 3 and Node.js:
+
+```sh
+npm install --no-save --package-lock=false @playwright/test@1.56.1
+npx playwright install chromium
+npx playwright test
+```
+
+The included Playwright config calls `python3`; on Windows use a Python 3 alias or adjust the local command as needed.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [ROADMAP.md](ROADMAP.md). Please do not include actual institutional inventory, student information, passwords, tokens, or screenshots containing personal information when reporting a bug.
